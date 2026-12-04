@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PainMap — Privacy Policy</title>
+<meta name="description" content="What PainMap stores on your device, and what it never sends anywhere.">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1A1C22;
+  --slate: #3C4A6B;
+  --mist: #B4C0E6;
+  --paper: #F3F5F8;
+  --paper-bright: #FFFFFF;
+  --paper-shade: #EDF0F5;
+  --paper-deep: #E7EBF2;
+  --steel: #5A6178;
+  --outline: #C7CCD8;
+  --ember: #A8382E;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 2.5rem 1.25rem 4rem;
+  background: var(--paper-shade);
+  color: var(--slate);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+}
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  background: var(--paper-bright);
+  border: 1px solid var(--outline);
+  border-radius: 14px;
+  padding: 2rem 2.25rem 2.5rem;
+  box-shadow: 0 1px 3px rgba(26, 28, 34, .08);
+}
+h1 {
+  margin: 0 0 .35rem;
+  color: var(--ink);
+  font-size: 1.85rem;
+  letter-spacing: -.02em;
+  border-bottom: 3px solid var(--mist);
+  padding-bottom: .6rem;
+}
+h2 {
+  margin: 2.2rem 0 .6rem;
+  color: var(--slate);
+  font-size: 1.2rem;
+  letter-spacing: -.01em;
+}
+p, li { color: #2A3145; }
+p { margin: 0 0 1rem; }
+ul { margin: 0 0 1rem; padding-left: 1.35rem; }
+li { margin: .3rem 0; }
+blockquote {
+  margin: 0 0 1.6rem;
+  padding: .85rem 1.1rem;
+  background: var(--paper);
+  border-left: 4px solid var(--mist);
+  border-radius: 0 8px 8px 0;
+  color: var(--steel);
+  font-size: .94rem;
+}
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  background: var(--paper-shade);
+  color: var(--ink);
+  padding: .12em .38em;
+  border-radius: 4px;
+  font-size: .9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+a { color: var(--slate); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.2rem;
+  font-size: .95rem;
+}
+th, td {
+  text-align: left;
+  padding: .55rem .7rem;
+  border-bottom: 1px solid #E1E4EC;
+  vertical-align: top;
+}
+th { color: var(--slate); font-weight: 600; background: var(--paper); }
+td:first-child { color: var(--steel); white-space: nowrap; }
+footer {
+  max-width: 46rem;
+  margin: 1.25rem auto 0;
+  text-align: center;
+  color: var(--steel);
+  font-size: .85rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+  body { background: var(--ink); }
+  main { background: #141821; border-color: #3A404C; box-shadow: none; }
+  h1 { color: var(--paper); }
+  h2 { color: var(--mist); }
+  p, li { color: #D3D6E0; }
+  th { background: #1F2430; color: var(--mist); }
+  th, td { border-bottom-color: #2A303D; }
+  td:first-child { color: #9AA0B0; }
+  blockquote { background: #1F2430; color: #B9BDC9; }
+  code { background: #1F2430; color: var(--paper); }
+  a { color: var(--mist); }
+  footer { color: #8D93A3; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>PainMap Privacy Policy</h1>
+<blockquote><p><strong>Canonical copy.</strong> This file is the source of truth for the privacy policy. Three copies must agree:</p><ol><li>This file.</li><li>The in-app policy at Settings → Privacy (<code>app/src/main/java/com/painmap/app/ui/privacy/PrivacyScreen.kt</code>).</li><li>The Play listing URL, served from <code>docs/index.html</code> by GitHub Pages.</li></ol><p>After editing here, run <code>./build_privacy_page.py</code> to regenerate (3) and update (2) by hand. CI fails the build if (3) is stale, so the published page can never drift from the policy it claims to be.</p></blockquote>
+<p>PainMap is a symptom journal: you spin a 3D body, tap or drag the spot where it hurts, and the app keeps what you logged so you can play it back over the last week, month or quarter.</p>
+<p>It has no accounts, no ads, no analytics, no subscription, and no network access of any kind. There is no server behind it, so there is nowhere for your records to be sent even if the app wanted to send them.</p>
+<h2>What is not collected</h2>
+<p>PainMap collects no name, no email address, no phone number, no contacts, no photos, no advertising ID, and no analytics of any kind. There is no crash-reporting SDK, no advertising SDK, and no behavioural profiling or tracking. There is no account, so there is no identifier to attach anything to, and no PainMap server that could hold a copy of anything.</p>
+<p>Nothing is collected because nothing can be: the app does not declare the <code>INTERNET</code> permission, so the operating system gives it no way to open a network connection at all. There is no code path in the app that tries.</p>
+<h2>What is stored on your device</h2>
+<p>Your records are written to the app&#x27;s private storage on your phone, in a local database, and nowhere else:</p>
+<ul><li><strong>Spots</strong> — where you tapped, on the body surface (a point, a normal and a surface coordinate), when the pain was felt, its type, its intensity, and any note or description you typed.</li><li><strong>Paths</strong> — the route a traced pain took across the skin, as a sequence of those same surface points, with the same details.</li><li><strong>Names you gave a spot</strong> — the label you typed for a place on your body (&quot;cuticle edge of the left middle finger&quot;), which the app offers back to you the next time you tap there.</li><li><strong>Settings</strong> — your touch mode, playback camera behaviour, path width, the time window the body shows, and whether the anatomy overlay is painted.</li></ul>
+<p>Android isolates this storage per app: no other app on your phone can read it, and it is removed when you uninstall PainMap. The app does not read your contacts, your photos, your calendar, your clipboard, or your device identifier.</p>
+<h2>Health information</h2>
+<p>A record of where something hurts, how much it hurts and how it feels is health information. PainMap treats it that way.</p>
+<p>It stays on the device. It is never transmitted, never uploaded, never synced, never sold, and never seen by anyone but you — there is no account to sign in to, no server to receive it, and no network permission with which to send it.</p>
+<p>PainMap is a journal, not a medical device. It does not diagnose, does not suggest a treatment, and does not tell you what your symptoms mean. It records what you tell it, so that you can look at the pattern yourself or take it to someone who can help.</p>
+<h2>No backup, no account, no cloud</h2>
+<p>There is no backup feature, no account and no sync in the app, so what is on the device is the only copy there is.</p>
+<p>PainMap is also <strong>excluded from Android&#x27;s automatic cloud backup</strong>, so your records are not copied into your Google Drive backup. If you have Android&#x27;s backup turned on for your other apps, it will not pick this one up.</p>
+<p>On Android 12 and later, Android&#x27;s own <strong>device-to-device transfer</strong> can carry the app&#x27;s data to a new phone when you move it yourself. That is a transfer between your own devices, done by the operating system, and it never touches a cloud service. On Android 11 and earlier the operating system&#x27;s backup rules are the same for both cases, so the app opts out of both there: your records do not follow you to a new phone on those versions.</p>
+<p>Because there is no copy anywhere else, deleting is simple and final:</p>
+<ul><li>Delete one entry — delete it in the app, from the log drawer or the day&#x27;s entries.</li><li>Delete everything — Settings → Clear all. It says how many entries and names would go first, and the way out is the neutral button.</li><li>Uninstall the app — everything in it goes with it.</li></ul>
+<h2>Permissions</h2>
+<p>PainMap requests <strong>no runtime permissions at all</strong>. It never asks for location, camera, microphone, photos, storage, contacts, phone state, the advertising ID, or the notification permission, and it declares no special permissions in its manifest.</p>
+<p>The only entry in the app&#x27;s manifest is <code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>, which AndroidX adds to every app that uses modern broadcast receivers. It is a signature-level permission the app grants to itself; it lets the app&#x27;s own components talk to each other and nothing else.</p>
+<h2>Third parties and licences</h2>
+<p>There are no third-party services in the app. No analytics, no advertising, no crash reporting, no social login, no push notifications, and no map or weather provider. The libraries it is built from — AndroidX, Jetpack Compose, Room, Kotlin — are code that runs on your device; none of them sends anything about you anywhere.</p>
+<p>The body model is the one asset that came from outside. It is derived from MakeHuman base geometry via NAVER&#x27;s Anny model, and both are <strong>CC0 1.0</strong> (public domain). The generated mesh and the anatomy table it is named with ship inside the app, so the body is drawn from your phone&#x27;s own storage and is never downloaded. The credit is in the app, under Settings → Body model, and in <code>ATTRIBUTION.md</code>.</p>
+<h2>Data safety summary</h2>
+<p>The table below is the Play Store Data safety form, in words. If it and the app ever disagree, the app is wrong.</p>
+<table><thead><tr><th>Data</th><th>Answer</th></tr></thead><tbody><tr><td>Collected</td><td><strong>No.</strong> Nothing leaves the device. Your records are stored on it</td></tr><tr><td>Shared with</td><td><strong>No.</strong> There is no third party to share with</td></tr><tr><td>Purpose</td><td>App functionality, on the device only</td></tr><tr><td>Optional</td><td>Not applicable — nothing is collected</td></tr><tr><td>Encrypted in transit</td><td>Not applicable — there is no transmission</td></tr><tr><td>Sold</td><td>No</td></tr><tr><td>Purchases</td><td>There are none. PainMap has no purchase, no subscription and no in-app billing, so Google Play never handles a payment for it</td></tr><tr><td>User can request deletion</td><td>Not applicable — there are no accounts and nothing is retained server-side. Deletion happens on the device: delete an entry in the app, use Settings → Clear all, or uninstall the app</td></tr></tbody></table>
+<p>Health information is stored on your device and never collected, so it is answered &quot;No&quot; above. Health data is not used for advertising, because there are no ads, and not for analytics, because there is no analytics SDK.</p>
+<h2>Security</h2>
+<p>There is no server, no database and no account for anybody to break into: the sensitive things in this app are your records, and they live in the app&#x27;s private storage, which Android isolates per app and removes on uninstall. Because the app has no network permission, there is no wire to intercept and no connection to make.</p>
+<h2>Children&#x27;s privacy</h2>
+<p>PainMap is not directed at children and does not knowingly collect information from them. It collects no information from anyone — no name, no email address, no account — so there is nothing for a child to hand over that the app does not already decline to hold.</p>
+<h2>Contact</h2>
+<p>Privacy questions and bug reports: the issue tracker at <strong>https://github.com/bluechrisgit/PainMap/issues</strong>. Write there with the question and the app version, and you will get an answer from someone who reads them.</p>
+</main>
+<footer>PainMap — no accounts, no ads, no analytics, no network permission.</footer>
+</body>
+</html>
